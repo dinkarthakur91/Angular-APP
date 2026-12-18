@@ -1,0 +1,97 @@
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="The Copper Mug home">
+    <span class="brand-mark">CM</span>
+    <span>THE COPPER <b>MUG</b><small>PUB & KITCHEN</small></span>
+  </a>
+  <nav>
+    <a href="#about">Our story</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Find us</a>
+  </nav>
+  <button class="nav-cta" (click)="reserveTable()">Book a table <span>↗</span></button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> GOOD TIMES ARE ON TAP</p>
+      <h1>Come for the<br><em>drinks.</em> Stay for<br>the stories.</h1>
+      <p class="hero-copy">A neighbourhood pub for great food, honest pours<br class="desktop-only"> and the kind of nights you wish lasted longer.</p>
+      <div class="hero-actions">
+        <a class="button button-gold" href="#menu">Explore the menu <span>→</span></a>
+        <a class="text-link" href="#about">A little about us <span>↗</span></a>
+      </div>
+    </div>
+    <div class="hero-note"><span>01 / 03</span><i></i> YOUR LOCAL, DONE RIGHT</div>
+  </section>
+
+  <section class="intro section-wrap" id="about">
+    <div class="intro-label"><span class="line"></span> THE COPPER MUG WAY</div>
+    <div class="intro-copy">
+      <h2>Good food. Great company.<br><em>No special occasion needed.</em></h2>
+      <p>Some places just feel right. Pull up a chair, order your favourite, and let the evening find its own rhythm. We're here for the catch-ups, celebrations and everything in between.</p>
+    </div>
+    <div class="intro-stamp">EST.<br><b>2024</b><br>GOOD TIMES</div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow"><span></span> MADE FOR SHARING</p>
+          <h2>A taste of <em>the good stuff.</em></h2>
+        </div>
+        <p class="heading-note">A few house favourites to get<br>your evening started.</p>
+      </div>
+      <div class="filters" aria-label="Filter menu">
+        <button *ngFor="let category of categories"
+          [class.active]="activeCategory === category"
+          (click)="setCategory(category)">{{ category }}</button>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card" *ngFor="let item of filteredItems">
+          <div class="menu-card-top">
+            <span class="item-icon">{{ item.type === 'Drinks' ? '✦' : '✳' }}</span>
+            <span class="item-tag">{{ item.tag }}</span>
+          </div>
+          <div>
+            <p class="item-type">{{ item.type }}</p>
+            <h3>{{ item.name }}</h3>
+            <p class="item-detail">{{ item.detail }}</p>
+          </div>
+          <div class="item-bottom"><span>{{ item.price }}</span><span class="plus">+</span></div>
+        </article>
+      </div>
+      <p class="menu-disclaimer">Menu and prices are sample content. Please ask our team about today's selection.</p>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="quote-mark">“</div>
+    <blockquote>Here's to the nights<br>we'll <em>never forget.</em></blockquote>
+    <p>GOOD PEOPLE · GOOD POURS · GOOD STORIES</p>
+  </section>
+
+  <section class="visit-section section-wrap" id="contact">
+    <div class="visit-copy">
+      <p class="eyebrow dark-eyebrow"><span></span> YOUR TABLE IS WAITING</p>
+      <h2>Make yourself<br><em>at home.</em></h2>
+      <p>Planning a catch-up or a night out with your crew? Get in touch and we'll help you find a spot.</p>
+      <a class="button button-dark" href="mailto:hello&#64;thecoppermug.example?subject=Table%20reservation">Ask about a table <span>↗</span></a>
+    </div>
+    <div class="visit-card">
+      <div class="visit-card-title">COME ON IN <span>✳</span></div>
+      <div class="visit-row"><small>FIND US</small><p>12 Market Street<br>Your City, India</p></div>
+      <div class="visit-row"><small>OPENING HOURS</small><p>Monday – Sunday<br>12:00 PM – 11:00 PM</p></div>
+      <div class="visit-row"><small>SAY HELLO</small><p>+91 98765 43210<br>hello&#64;thecoppermug.example</p></div>
+      <p class="age-note">Please drink responsibly. Alcohol is served only to guests of legal drinking age.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#home"><span class="brand-mark">CM</span><span>THE COPPER <b>MUG</b><small>PUB & KITCHEN</small></span></a>
+  <p>GOOD TIMES LIVE HERE.</p>
+  <span>© 2026 THE COPPER MUG</span>
+</footer>
